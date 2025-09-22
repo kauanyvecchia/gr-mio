@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxograma - Grêmio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            text-align: center;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .passo {
+            display: none;
+        }
+
+        .passo.ativo {
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="passo ativo" id="passo-0">
+            <h2>Grêmio</h2>
+            <button class="btn-proximo" data-proximo="1">Perder</button>
+            <button class="btn-proximo" data-proximo="2">Ganhar</button>
+        </div>
+
+        <div class="passo" id="passo-1">
+            <h2>Perder</h2>
+            <button class="btn-proximo" data-proximo="3">Torcedor Triste</button>
+            <button class="btn-proximo" data-proximo="4">Gremio Série B 2026</button>
+        </div>
+
+        <div class="passo" id="passo-2">
+            <h2>Ganhar</h2>
+            <button class="btn-proximo" data-proximo="5">Torcedor Feliz</button>
+            <button class="btn-proximo" data-proximo="6">Gremio Série A 2026</button>
+        </div>
+
+        <div class="passo" id="passo-3">
+            <h2>Torcedor Triste</h2>
+            <p>Fica mais longe da zona de rebaixamento.</p>
+            <button class="btn-proximo" data-proximo="7">Se Perder ou Se Ganhar?</button>
+        </div>
+
+        <div class="passo" id="passo-4">
+            <h2>Gremio Série B 2026</h2>
+            <p>Menos chances de títulos.</p>
+            <button class="btn-proximo" data-proximo="7">Se Perder ou Se Ganhar?</button>
+        </div>
+
+        <div class="passo" id="passo-5">
+            <h2>Torcedor Feliz</h2>
+            <p>Ganha mais chances de títulos.</p>
+            <button class="btn-proximo" data-proximo="7">Se Perder ou Se Ganhar?</button>
+        </div>
+
+        <div class="passo" id="passo-6">
+            <h2>Gremio Série A 2026</h2>
+            <p>Cada vez mais perto de ser maior que o Inter.</p>
+            <button class="btn-proximo" data-proximo="7">Se Perder ou Se Ganhar?</button>
+        </div>
+
+        <div class="passo" id="passo-7">
+            <h2>Se Perder ou Se Ganhar?</h2>
+            <p>Gremio continuará sendo o maior do Sul.</p>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn-proximo');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const passoAtivo = document.querySelector('.passo.ativo');
+                    const proximoPassoId = button.getAttribute('data-proximo');
+                    const proximoPasso = document.getElementById('passo-' + proximoPassoId);
+
+                    passoAtivo.classList.remove('ativo');
+                    proximoPasso.classList.add('ativo');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
